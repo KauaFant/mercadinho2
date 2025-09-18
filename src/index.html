@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <h1>Mercado Online</h1>
+      <input type="text" id="busca-produtos" placeholder="🔎 Buscar produtos..." />
+    </div>
+  </header>
+
+  <main>
+    <!-- Seção de categorias -->
+    <section class="categorias">
+      <h2>🛒 Nossas Categorias</h2>
+      <div class="grid-categorias">
+        <div class="cat" data-categoria="Todos">Todos</div>
+        <div class="cat" data-categoria="Alimentos">Alimentos</div>
+        <div class="cat" data-categoria="Bebidas">Bebidas</div>
+        <div class="cat" data-categoria="Limpeza">Limpeza</div>
+      </div>
+    </section>
+
+  <button id="btn-listar-produtos">Listar Produtos</button>
+
+  <section class="produtos" id="produtos-destaque" style="display: none;">
+    <h2>🔥 Produtos em Destaque 🔥</h2>
+    <div class="grid-produtos" id="grid-produtos-destaque"></div>
+  </section>
+
+    <!-- Sobre Nós -->
+    <section class="sobre">
+      <h2>📌 Sobre Nós</h2>
+      <p>
+        O <strong>Mercado Online</strong> nasceu com o objetivo de trazer praticidade e qualidade para
+        o seu dia a dia. Trabalhamos com produtos selecionados, entregues com rapidez e confiança.
+      </p>
+    </section>
+
+    <section class="produtos">
+      <h2>🛒 Produtos Disponíveis</h2>
+      <div class="grid-produtos" id="lista-produto"></div>
+    
+      <div class="form-produto">
+        <h3>Adicionar Produto</h3>
+        <input type="text" id="produto-nome" placeholder="Nome do produto" />
+        <input type="number" id="produto-preco" placeholder="Preço do produto" step="0.01" />
+        <input type="text" id="produto-imagem" placeholder="URL da imagem" />
+        
+        <select id="produto-categoria" required>
+          <option value="">Selecione uma categoria</option>
+          <option value="Limpeza">Limpeza</option>
+          <option value="Alimentos">Alimentos</option>
+          <option value="Bebidas">Bebidas</option>
+        </select>
+        
+        <button onclick="adicionarProduto()">Adicionar</button>
+      
+        <h3>Atualizar Produto</h3>
+        <input type="number" id="id-update" placeholder="ID do produto" />
+        <input type="text" id="desc-update" placeholder="Novo nome do produto" />
+        <input type="number" id="preco-update" placeholder="Novo preço do produto" step="0.01" />
+        <input type="text" id="imagem-update" placeholder="Nova URL da imagem" />
+        
+        <select id="categoria-update" required>
+          <option value="">Selecione uma categoria</option>
+          <option value="Limpeza">Limpeza</option>
+          <option value="Alimentos">Alimentos</option>
+          <option value="Bebidas">Bebidas</option>
+        </select>
+        
+        <button onclick="atualizarProduto()">Atualizar</button>
+      
+        <h3>Deletar Produto</h3>
+        <input type="number" id="id-delete" placeholder="ID do produto" />
+        <button onclick="deletarProduto()">Deletar</button>
+      </div>
+    </section>
+  </main>
+  
+  <script src="scriptProdutos.js"></script>
+  <script>
+    ListarAvaliacao();
+  </script>
+
+  <footer>
+    <div class="footer-info">
+      <div>
+        <h3>📞 Contato</h3>
+        <p>Email: contato@mercadoonline.com</p>
+        <p>Telefone: (45) 99999-9999</p>
+      </div>
+      <div>
+        <h3>📍 Endereço</h3>
+        <p>Av. Brasil, 1234 - Cascavel/PR</p>
+      </div>
+    </div>
+    <p>&copy; 2025 Mercado Online. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      ListarProdutos();
+    });
+  </script>
+
+</body>
+</html>
